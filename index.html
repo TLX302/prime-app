@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="robots" content="noindex, nofollow">
+<title>PRIME</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182032;--line:#232c40;--text:#e8ecf4;--muted:#8a94a8;--accent:#4f8cff;
+--accent2:#7fb0ff;--gold:#b89a55;--goldline:rgba(184,154,85,.28);
+--up:#2ecc8f;--down:#ff5c6c;--warn:#f0a030;--r:14px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);
+font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.hidden{display:none!important}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{width:100%;max-width:360px;text-align:center}
+.logo{width:64px;height:64px;margin:0 auto 14px;display:block}
+.brand{font-size:28px;font-weight:800;letter-spacing:.12em;color:var(--text)}
+.brand,.brandrow{text-shadow:0 0 18px rgba(79,140,255,.25)}
+.sub{color:var(--muted);margin:4px 0 26px}
+input[type=password]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+color:var(--text);font-size:16px;outline:none}
+input[type=password]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,140,255,.18)}
+.btn{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:linear-gradient(180deg,#5a95ff,#3f78e6);
+color:#fff;font-weight:700;cursor:pointer;box-shadow:0 0 0 1px var(--goldline) inset}
+.btn:disabled{opacity:.6}
+label.chk{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);margin-top:14px;font-size:14px}
+.err{color:var(--down);min-height:22px;margin-top:10px;font-size:14px}
+/* shell */
+#shell{display:flex;min-height:100vh}
+nav.side{display:none}
+main{flex:1;max-width:1100px;margin:0 auto;width:100%;padding:16px 16px 96px}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+header.top h1{font-size:20px;margin:0}
+.sync{color:var(--muted);font-size:12px;text-align:right}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:5px;
+box-shadow:0 0 8px var(--up);animation:pulse 1.6s infinite}.livedot.off{background:var(--warn);box-shadow:none;animation:none}
+@keyframes pulse{50%{opacity:.35}}
+.iconbtn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;font-size:13px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(13,18,28,.97);
+border-top:1px solid var(--goldline);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
+nav.tabs button,nav.side button{background:none;border:0;cursor:pointer;color:var(--muted);display:flex;flex-direction:column;
+align-items:center;gap:2px;font-size:10.5px;padding:4px 0}
+nav button .ic{font-size:19px;line-height:1}
+nav button.on{color:var(--accent)}
+.grid{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:0 0 10px;font-weight:600;opacity:.9}
+.hero{background:linear-gradient(135deg,#16264a,#121826 70%);border-color:var(--goldline)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.01em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+.up{color:var(--up)}.down{color:var(--down)}.warn{color:var(--warn)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--panel2);border:1px solid var(--line)}
+.pill.up{border-color:rgba(46,204,143,.4)}.pill.down{border-color:rgba(255,92,108,.4)}.pill.warn{border-color:rgba(240,160,48,.4)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--panel2);border-radius:12px;padding:10px 12px;border-top:1px solid var(--goldline)}
+.kpi .v{font-size:19px;font-weight:700}.kpi .l{font-size:12px;color:var(--muted)}
+.seg{display:flex;background:var(--panel2);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:13.5px}
+.seg button.on{background:var(--panel);color:var(--accent2);font-weight:600;box-shadow:0 0 0 1px var(--goldline) inset}
+.trade .l1{display:flex;justify-content:space-between;font-weight:600}
+.trade .l2{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:2px}
+.empty{color:var(--muted);text-align:center;padding:18px 0}
+svg.chart{width:100%;height:150px;display:block}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px}
+.bars div{flex:1;border-radius:3px 3px 0 0;min-height:2px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-top:1px solid var(--line)}th{color:var(--muted);font-weight:600;border-top:0}
+td.n,th.n{text-align:right}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+@media(min-width:900px){
+  nav.tabs{display:none}
+  nav.side{display:flex;flex-direction:column;gap:4px;width:220px;padding:22px 14px;border-right:1px solid var(--goldline);
+    position:sticky;top:0;height:100vh;background:#0d121c}
+  nav.side .brandrow{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;font-size:18px;margin:0 8px 22px}
+  nav.side button{flex-direction:row;gap:12px;font-size:14.5px;padding:11px 12px;border-radius:10px;justify-content:flex-start}
+  nav.side button.on{background:rgba(79,140,255,.12);box-shadow:inset 2px 0 0 var(--gold)}
+  main{padding:26px 30px 40px}
+  .grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="login-card">
+    <img class="logo" src="icon.svg" alt="">
+    <div class="brand">PRIME</div>
+    <div class="sub">Trading monitor &middot; read-only</div>
+    <form id="loginForm" autocomplete="on">
+      <input type="text" name="username" value="PRIME" autocomplete="username" class="hidden" readonly>
+      <input id="pw" type="password" placeholder="App password" autocomplete="current-password" required>
+      <button class="btn" id="unlock" type="submit">Unlock</button>
+      <label class="chk"><input type="checkbox" id="remember"> Stay signed in on this device</label>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+</section>
+
+<div id="shell" class="hidden">
+  <nav class="side" id="side"><div class="brandrow"><img src="icon.svg" width="28" height="28" alt="">PRIME</div></nav>
+  <main>
+    <header class="top">
+      <h1 id="title">Home</h1>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="sync" id="sync"></div>
+        <button class="iconbtn" id="refresh" title="Refresh">&#x21bb;</button>
+      </div>
+    </header>
+    <div id="view"></div>
+  </main>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<script>
+"use strict";
+const TABS=[["home","Home","\u{1F3E0}"],["accounts","Accounts","\u{1F4B3}"],["trade","Trade","\u{1F4C8}"],
+            ["insights","Insights","\u{1F52C}"],["performance","Performance","\u{1F4CA}"],["profile","Profile","\u{1F464}"]];
+const DATA_URL=new URLSearchParams(location.search).get("data")||"snapshot.json";
+let KEY=null, SNAP=null, TAB="home", SUB={trade:"open",insights:"research"};
+let LIVE=false, LIVE_FAILS=0, LAST_SIG="", LAST_PAGES=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const money=(v,c)=>v==null?"\u2014":(v<0?"-":"")+"$"+Math.abs(v).toFixed(2)+(c&&c!=="USD"?" "+c:"");
+const signed=v=>v==null?"\u2014":(v>0?"+":v<0?"-":"")+"$"+Math.abs(v).toFixed(2);
+const cls=v=>v>0?"up":v<0?"down":"";
+const pct=v=>v==null?"\u2014":Math.round(v*100)+"%";
+const R=v=>v==null?"\u2014":(v>0?"+":"")+Number(v).toFixed(1)+"R";
+function when(iso){if(!iso)return"\u2014";const d=new Date(iso);return d.toLocaleString([], {day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});}
+function ago(iso){const s=(Date.now()-new Date(iso))/1000;if(s<90)return"just now";if(s<3600)return Math.round(s/60)+" min ago";
+  if(s<86400)return Math.round(s/3600)+" h ago";return Math.round(s/86400)+" d ago";}
+
+async function deriveKey(pw,blob){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(blob.salt),iterations:blob.iterations},base,256);
+  return new Uint8Array(bits);
+}
+async function decrypt(raw,blob){
+  const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(blob.iv),additionalData:new TextEncoder().encode(blob.aad)},k,b64(blob.ciphertext));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function fetchBlob(url){
+  url=url||DATA_URL;
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),4000);
+  let r;try{r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store",signal:ctl.signal});}
+  finally{clearTimeout(to);}
+  if(r.status===404)throw new Error("No PRIME data yet. On the PC, double-click \u201cPRIME - App Password\u201d once.");
+  if(!r.ok)throw new Error("Could not load PRIME data ("+r.status+")");
+  return r.json();
+}
+function liveUrl(){
+  if(!SNAP||!SNAP.live_url)return null;
+  try{if(new URL(SNAP.live_url).origin===location.origin)return null;}catch(e){return null;}   // already on the live link
+  return SNAP.live_url+"snapshot.json";
+}
+function sig(s){const c=Object.assign({},s);delete c.generated_at;return JSON.stringify(c);}
+function apply(s){
+  SNAP=s;const g=sig(s);
+  if(g!==LAST_SIG){LAST_SIG=g;render();}else updateSync();
+}
+async function load(){
+  const blob=await fetchBlob();
+  apply(await decrypt(KEY,blob));
+}
+async function tick(){
+  if(!KEY||document.hidden)return;
+  const lu=liveUrl();
+  const onLiveHost=SNAP&&SNAP.live_url&&(()=>{try{return new URL(SNAP.live_url).origin===location.origin}catch(e){return false}})();
+  if(lu||onLiveHost){
+    try{apply(await decrypt(KEY,await fetchBlob(lu||undefined)));LIVE=true;LIVE_FAILS=0;updateSync();return;}
+    catch(e){LIVE_FAILS++;if(LIVE_FAILS>=3)LIVE=false;}
+  }
+  if(!LIVE&&Date.now()-LAST_PAGES>(lu?15000:60000)){LAST_PAGES=Date.now();
+    try{apply(await decrypt(KEY,await fetchBlob()));}catch(e){}}
+  updateSync();
+}
+function store(){return $("#remember").checked?localStorage:sessionStorage}
+function saveKey(){const s=btoa(String.fromCharCode(...KEY));store().setItem("prime_key",s);}
+function savedKey(){const s=localStorage.getItem("prime_key")||sessionStorage.getItem("prime_key");return s?b64(s):null}
+function logout(){localStorage.removeItem("prime_key");sessionStorage.removeItem("prime_key");KEY=null;SNAP=null;
+  $("#shell").classList.add("hidden");$("#login").classList.remove("hidden");$("#pw").value="";}
+
+$("#loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("#err").textContent="";$("#unlock").disabled=true;$("#unlock").textContent="Unlocking\u2026";
+  try{const blob=await fetchBlob();KEY=await deriveKey($("#pw").value,blob);SNAP=await decrypt(KEY,blob);saveKey();enter();}
+  catch(x){$("#err").textContent=x.name==="OperationError"?"Wrong password.":x.message;KEY=null;}
+  finally{$("#unlock").disabled=false;$("#unlock").textContent="Unlock";}
+});
+$("#refresh").addEventListener("click",()=>{LAST_PAGES=0;tick();});
+
+function enter(){$("#login").classList.add("hidden");$("#shell").classList.remove("hidden");buildNav();render();}
+function buildNav(){
+  const mk=([id,label,ic])=>`<button data-tab="${id}"><span class="ic">${ic}</span>${label}</button>`;
+  $("#tabs").innerHTML=TABS.map(mk).join("");
+  $("#side").innerHTML=`<div class="brandrow"><img src="icon.svg" width="28" height="28" alt="">PRIME</div>`+TABS.map(mk).join("");
+  document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;render();scrollTo(0,0)});
+}
+function render(){
+  document.querySelectorAll("nav button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===TAB));
+  $("#title").textContent=TABS.find(t=>t[0]===TAB)[1];
+  updateSync();
+  $("#view").innerHTML=VIEWS[TAB]();
+  document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{SUB[b.dataset.seg]=b.dataset.v;render()});
+}
+function updateSync(){
+  if(!SNAP)return;
+  $("#sync").innerHTML=LIVE?`<span class="livedot"></span>Live<br>${when(SNAP.generated_at)}`
+    :`<span class="livedot off"></span>Delayed &middot; ${ago(SNAP.generated_at)}<br>${when(SNAP.generated_at)}`;
+}
+const seg=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-seg="${key}" data-v="${v}" class="${SUB[key]===v?"on":""}">${l}</button>`).join("")}</div>`;
+
+function statusPill(s){
+  if(s.running&&s.armed)return`<span class="pill up">Running &middot; trading</span>`;
+  if(s.running)return`<span class="pill warn">Running &middot; not trading</span>`;
+  return`<span class="pill down">Stopped</span>`;
+}
+function tradeRow(t){
+  return`<div class="row trade"><div style="flex:1"><div class="l1"><span>${t.side.toUpperCase()} ${t.volume} @ ${t.entry.toFixed(2)}</span>
+  <span class="${cls(t.pnl)}">${signed(t.pnl)}</span></div><div class="l2"><span>${when(t.opened_at)} \u2192 ${when(t.closed_at)}</span>
+  <span>${esc(t.reason)}</span></div></div></div>`;
+}
+function posRow(p){
+  return`<div class="row trade"><div style="flex:1"><div class="l1"><span>${esc(p.symbol)} ${p.side.toUpperCase()} ${p.volume}</span>
+  <span>@ ${p.entry.toFixed(2)}</span></div><div class="l2"><span>SL ${p.stop_loss??"\u2014"}</span><span>TP ${p.take_profit??"\u2014"}</span></div></div></div>`;
+}
+function todayTrades(){const d=new Date().toISOString().slice(0,10);return SNAP.closed_trades.filter(t=>t.closed_at.slice(0,10)===d);}
+function lineChart(points){
+  if(points.length<2)return`<div class="empty">Not enough history yet</div>`;
+  const xs=points.map(p=>+new Date(p.at)),ys=points.map(p=>p.balance);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),W=600,H=150,pad=8;
+  const sx=x=>pad+(x-x0)/((x1-x0)||1)*(W-2*pad),sy=y=>H-pad-(y-y0)/((y1-y0)||1)*(H-2*pad);
+  const d=points.map((p,i)=>(i?"L":"M")+sx(xs[i]).toFixed(1)+","+sy(ys[i]).toFixed(1)).join("");
+  const col=ys[ys.length-1]>=ys[0]?"var(--up)":"var(--down)";
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>
+  <div class="l2 small muted" style="display:flex;justify-content:space-between"><span>${money(y0)} low</span><span>${money(y1)} high</span></div>`;
+}
+
+const VIEWS={
+home(){
+  const a=SNAP.account,s=SNAP.status,t=todayTrades(),tp=t.reduce((x,y)=>x+y.pnl,0),pend=SNAP.approvals.filter(x=>x.status==="pending");
+  const change=a.balance!=null&&a.opening_balance!=null?a.balance-a.opening_balance:null;
+  return`<div class="grid">
+  <div class="card hero"><div class="muted small">${esc(a.server||"")} &middot; ${esc(a.login)}</div>
+    <div class="big">${money(a.balance,a.currency)}</div>
+    <div class="${cls(change)}">${signed(change)} since start (${money(a.opening_balance)})</div>
+    <div style="margin-top:10px">${statusPill(s)}</div>
+    <div class="note">Balance last reconciled ${when(a.reconciled_at)}</div></div>
+  ${pend.length?`<div class="card" style="border-color:var(--gold)"><b>${pend.length} decision${pend.length>1?"s":""} waiting for you</b>
+    <div class="note">Open Telegram &rarr; &#x2705; Approvals to approve or reject.</div></div>`:""}
+  <div class="grid two">
+  <div class="card"><h2>Open positions</h2>${SNAP.open_positions.length?SNAP.open_positions.map(posRow).join(""):`<div class="empty">No open position</div>`}</div>
+  <div class="card"><h2>Pending orders</h2><div class="empty">None &mdash; PRIME uses market orders only</div></div>
+  </div>
+  <div class="card"><h2>Today</h2><div class="kpis"><div class="kpi"><div class="v">${t.length}</div><div class="l">trades</div></div>
+    <div class="kpi"><div class="v ${cls(tp)}">${signed(tp)}</div><div class="l">result</div></div></div></div>
+  <div class="card"><h2>Recently closed</h2>${SNAP.closed_trades.slice(0,5).map(tradeRow).join("")||`<div class="empty">No closed trades yet</div>`}</div>
+  ${SNAP.paused.length?`<div class="card"><h2>Your rules &amp; pauses</h2>${SNAP.paused.map(p=>`<div class="row"><span>${esc(p)}</span><span class="pill warn">${p.startsWith("No new entries")?"rule":"paused"}</span></div>`).join("")}</div>`:""}
+  </div>`;
+},
+accounts(){
+  const a=SNAP.account;
+  return`<div class="grid"><div class="card hero"><h2>Live account</h2>
+    <div class="row"><span class="muted">Account</span><b>${esc(a.login)}</b></div>
+    <div class="row"><span class="muted">Server</span><span>${esc(a.server||"\u2014")}</span></div>
+    <div class="row"><span class="muted">Currency</span><span>${esc(a.currency)}</span></div>
+    <div class="row"><span class="muted">Balance</span><b>${money(a.balance)}</b></div>
+    <div class="row"><span class="muted">Credit</span><span>${money(a.credit)}</span></div>
+    <div class="row"><span class="muted">Starting balance</span><span>${money(a.opening_balance)} &middot; ${when(a.opening_at)}</span></div>
+    <div class="row"><span class="muted">Reconciliation</span><span class="pill ${a.reconcile_status==="matched"?"up":"warn"}">${esc(a.reconcile_status||"\u2014")}</span></div>
+    <div class="note">Last reconciled ${when(a.reconciled_at)}</div></div>
+  <div class="card"><h2>Balance history</h2>${lineChart(a.balance_history)}</div>
+  <div class="card"><h2>Deposits &amp; withdrawals</h2>${a.cash_flows.length?a.cash_flows.map(f=>`<div class="row"><span>${esc(f.type)}<div class="small muted">${when(f.at)}</div></span>
+    <b class="${cls(f.amount)}">${signed(f.amount)}</b></div>`).join(""):`<div class="empty">None recorded</div>`}</div></div>`;
+},
+trade(){
+  const k=SUB.trade;let body;
+  if(k==="open")body=SNAP.open_positions.length?SNAP.open_positions.map(posRow).join(""):`<div class="empty">No open position</div>`;
+  else if(k==="pending")body=`<div class="empty">No pending orders &mdash; PRIME uses market orders only</div>`;
+  else body=SNAP.closed_trades.map(tradeRow).join("")||`<div class="empty">No closed trades yet</div>`;
+  return seg("trade",[["open",`Open (${SNAP.open_positions.length})`],["pending","Pending (0)"],["closed",`Closed (${SNAP.closed_trades.length})`]])+
+    `<div class="card">${body}</div><div class="note">Read-only. Trading is started and stopped only on the PC.</div>`;
+},
+insights(){
+  const k=SUB.insights,I=SNAP.insights;let body="";
+  if(k==="research"){const r=I.research;
+    body=r?`<div class="card"><h2>Weekly research &middot; week of ${esc(r.week)}</h2>
+      <div class="kpis"><div class="kpi"><div class="v">${r.counts.PROPOSE}</div><div class="l">to approve</div></div>
+      <div class="kpi"><div class="v">${r.counts.WATCH}</div><div class="l">watching</div></div>
+      <div class="kpi"><div class="v">${r.counts.DROP}</div><div class="l">drop</div></div>
+      <div class="kpi"><div class="v">${r.counts.IGNORE}</div><div class="l">ignored</div></div></div>
+      <div class="note">Generated ${when(r.generated_at)} &middot; ${esc(r.note)}</div></div>
+      <div class="card"><table><tr><th>Strategy</th><th>Verdict</th><th class="n">60 days</th><th class="n">Last week</th><th class="n">4 weeks</th></tr>
+      ${r.strategies.map(x=>`<tr><td>${esc(x.strategy)}</td><td><span class="pill ${x.decision==="PROPOSE"?"up":x.decision==="WATCH"?"warn":x.decision==="DROP"?"down":""}">${x.decision}</span></td>
+      <td class="n ${cls(x.net_r_60d)}">${R(x.net_r_60d)}</td><td class="n ${cls(x.last_week_r)}">${R(x.last_week_r)}</td><td class="n ${cls(x.last_4_weeks_r)}">${R(x.last_4_weeks_r)}</td></tr>`).join("")}</table></div>`
+      :`<div class="card empty">No weekly research yet &mdash; it runs every Saturday 02:00 UTC.</div>`;}
+  else if(k==="paper"){const p=[...I.paper_trial].sort((a,b)=>(b.passed_backtest-a.passed_backtest)||(b.net_r-a.net_r));
+    body=`<div class="card"><h2>Paper trial &middot; no real money</h2>${p.length&&p.some(x=>x.days)?`<table><tr><th>Strategy</th><th class="n">Days</th><th class="n">Trades</th><th class="n">Win</th><th class="n">Result</th><th class="n">$69 &rarr;</th></tr>
+      ${p.map(x=>`<tr><td>${x.passed_backtest?"&#9733; ":""}${esc(x.strategy)}</td><td class="n">${x.days}</td><td class="n">${x.trade_count}</td><td class="n">${pct(x.win_rate)}</td>
+      <td class="n ${cls(x.net_r)}">${R(x.net_r)}</td><td class="n">${money(x.virtual_balance)}</td></tr>`).join("")}</table>
+      <div class="note">&#9733; passed the 60-day backtest</div>`:`<div class="empty">The first paper-trial day is recorded after today ends (UTC).</div>`}</div>`;}
+  else{const L=I.learning;
+    body=`<div class="card"><h2>What PRIME has learned</h2>${L.length?`<table><tr><th>Group</th><th>Name</th><th class="n">Trades</th><th class="n">Wins</th><th class="n">P/L</th></tr>
+      ${L.map(x=>`<tr><td>${esc(x.group)}</td><td>${esc(x.name)}</td><td class="n">${x.trades}</td><td class="n">${x.wins}</td><td class="n ${cls(x.net_pnl)}">${signed(x.net_pnl)}</td></tr>`).join("")}</table>
+      <div class="note">PRIME needs 30+ closed trades before these scorecards mean much.</div>`:`<div class="empty">Nothing learned yet</div>`}</div>`;}
+  return seg("insights",[["research","Research"],["paper","Paper trial"],["learning","Learning"]])+body;
+},
+performance(){
+  const P=SNAP.performance,max=Math.max(1,...P.by_day.map(d=>Math.abs(d.pnl)));
+  return`<div class="grid"><div class="card"><h2>Live results</h2><div class="kpis">
+    <div class="kpi"><div class="v ${cls(P.net_pnl)}">${signed(P.net_pnl)}</div><div class="l">net P/L</div></div>
+    <div class="kpi"><div class="v">${P.trades}</div><div class="l">trades</div></div>
+    <div class="kpi"><div class="v">${pct(P.win_rate)}</div><div class="l">win rate</div></div>
+    <div class="kpi"><div class="v">${P.profit_factor??"\u2014"}</div><div class="l">profit factor</div></div></div>
+    <div class="row"><span class="muted">Best trade</span><span class="up">${signed(P.best)}</span></div>
+    <div class="row"><span class="muted">Worst trade</span><span class="down">${signed(P.worst)}</span></div></div>
+  <div class="card"><h2>Profit / loss by day</h2>${P.by_day.length?`<div class="bars">${P.by_day.map(d=>`<div title="${d.day}: ${signed(d.pnl)}" style="height:${Math.abs(d.pnl)/max*100}%;background:${d.pnl>=0?"var(--up)":"var(--down)"}"></div>`).join("")}</div>
+    <div class="small muted" style="display:flex;justify-content:space-between"><span>${P.by_day[0].day}</span><span>${P.by_day[P.by_day.length-1].day}</span></div>`:`<div class="empty">No closed trades yet</div>`}</div>
+  ${P.backtests.map(b=>`<div class="card"><h2>Backtest &middot; ${b.from} to ${b.to}</h2><table><tr><th>Setup</th><th class="n">Trades</th><th class="n">Win</th><th class="n">Result</th><th class="n">$69 &rarr;</th><th class="n">Worst drop</th></tr>
+    ${b.variants.map(v=>`<tr><td>${esc(v.name)}</td><td class="n">${v.trades}</td><td class="n">${pct(v.win_rate)}</td><td class="n ${cls(v.net_r)}">${R(v.net_r)}</td><td class="n">${money(v.end_balance)}</td><td class="n">${v.max_drawdown_pct}%</td></tr>`).join("")}</table></div>`).join("")}
+  </div>`;
+},
+profile(){
+  const A=SNAP.approvals;
+  return`<div class="grid"><div class="card"><h2>Approvals</h2>${A.length?A.map(a=>`<div class="row"><div style="flex:1"><b>${esc(a.subject)}</b>
+    <div class="small muted">${esc(a.kind)} &middot; proposed ${when(a.created_at)}${a.decided_at?" &middot; decided "+when(a.decided_at):""}</div>
+    <div class="small">${esc(a.evidence)}</div></div><span class="pill ${a.status==="approved"?"up":a.status==="rejected"?"down":"warn"}">${esc(a.status)}</span></div>`).join("")
+    :`<div class="empty">No proposals yet. PRIME proposes a strategy only after it passes the backtest and 4 weeks of profitable paper trading.</div>`}
+    <div class="note">Approve or reject in Telegram (&#x2705; Approvals). An approval only records your decision &mdash; nothing changes in PRIME until it is built, tested and you press Start Trade.</div></div>
+  <div class="card"><h2>Status</h2><div class="row"><span class="muted">PRIME</span>${statusPill(SNAP.status)}</div>
+    <div class="row"><span class="muted">Trading permission</span><span>${SNAP.status.armed?"Started":"Stopped"} &middot; ${when(SNAP.status.armed_since)}</span></div>
+    <div class="note">${esc(SNAP.status.detail)}</div></div>
+  <div class="card"><h2>This app</h2><div class="row"><span class="muted">Mode</span><span>Read-only</span></div>
+    <div class="row"><span class="muted">Data updated</span><span>${when(SNAP.generated_at)}</span></div>
+    <div class="row"><span class="muted">Encryption</span><span>AES-256 &middot; your password</span></div>
+    <button class="btn" style="background:var(--panel2);color:var(--text);border:1px solid var(--line)" onclick="logout()">Sign out</button></div></div>`;
+}};
+
+(async()=>{
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const k=savedKey();
+  if(k){KEY=k;try{const blob=await fetchBlob();SNAP=await decrypt(KEY,blob);enter();}catch(e){logout();}}
+  let busy=false;
+  setInterval(async()=>{if(busy)return;busy=true;try{await tick();}finally{busy=false;}},1000);
+})();
+</script>
+</body>
+</html>
